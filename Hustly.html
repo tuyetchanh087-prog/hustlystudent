@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hustly Compass – Competition Intelligence & Readiness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  :root {
+    --bg: #070b14;
+    --surface: #0e1525;
+    --surface-2: #141e33;
+    --surface-3: #1a2640;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.16);
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --ok: #22c55e;
+    --ok-soft: rgba(34, 197, 94, 0.14);
+    --warn: #f59e0b;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+    --danger: #ef4444;
+    --danger-soft: rgba(239, 68, 68, 0.15);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    font-size: 14px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Top Navigation Bar (Hustly Space style) */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(7, 11, 20, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .brand-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  nav.nav-tabs { display: flex; align-items: center; gap: 6px; overflow-x: auto; }
+  .nav-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .nav-btn:hover { color: #fff; background: var(--surface-2); }
+  .nav-btn.active {
+    color: #fff;
+    background: var(--surface-2);
+    border-color: rgba(59, 130, 246, 0.45);
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #cbd5e1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; }
+  .dot.err { background: var(--danger); }
+
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 20px; }
+
+  /* Search & Quick Banner */
+  .search-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .search-input {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+  }
+  .search-input:focus { outline: 2px solid rgba(59, 130, 246, 0.35); border-color: var(--primary); }
+
+  /* 3-Column Hustly Layout */
+  .layout-3col {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr) 295px;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .layout-3col { grid-template-columns: 1fr; }
+  }
+
+  .panel, .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .panel-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  h2 { font-size: 20px; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.015em; }
+  h3 { font-size: 15.5px; font-weight: 700; margin: 0 0 8px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .between { justify-content: space-between; }
+  .grid-2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+  button, select, input[type=number], textarea { font: inherit; color: var(--text); }
+  button {
+    cursor: pointer;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  button:hover { border-color: rgba(59, 130, 246, 0.6); background: var(--surface-3); }
+  button.active, button.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  button.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+  button.pill { border-radius: 999px; }
+
+  .filter-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 9px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-bottom: 4px;
+    border: 1px solid transparent;
+  }
+  .filter-item:hover { background: var(--surface-2); }
+  .filter-item.active {
+    background: var(--primary-soft);
+    border-color: rgba(59, 130, 246, 0.4);
+    color: #fff;
+    font-weight: 600;
+  }
+  .count-pill {
+    font-size: 11.5px;
+    background: var(--surface-2);
+    color: var(--muted);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: var(--surface-2);
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+  }
+  .badge.ok { background: var(--ok-soft); color: #4ade80; border-color: rgba(34, 197, 94, 0.3); }
+  .badge.blue { background: var(--primary-soft); color: #93c5fd; border-color: rgba(59, 130, 246, 0.35); }
+  .badge.cyan { background: var(--accent-soft); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+  .badge.warn { background: var(--warn-soft); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
+  .badge.danger { background: var(--danger-soft); color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
+
+  .comp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .comp-card:hover { border-color: rgba(59, 130, 246, 0.45); }
+  .comp-thumb {
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1d4ed8, #0f172a);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .comp-body { flex: 1; min-width: 0; }
+  .comp-title { font-size: 16.5px; font-weight: 700; margin: 0 0 3px; color: #fff; }
+
+  .side-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    font-size: 12.5px;
+  }
+  .side-item:last-child { border-bottom: none; }
+  .side-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .note {
+    border-left: 3px solid var(--warn);
+    background: var(--warn-soft);
+    color: #fde68a;
+    padding: 10px 14px;
+    border-radius: 0 10px 10px 0;
+    font-size: 13px;
+    margin: 10px 0 14px;
+  }
+  .error-box {
+    border-left: 3px solid var(--danger);
+    background: var(--danger-soft);
+    color: #fecaca;
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    font-size: 13px;
+    margin: 12px 0;
+  }
+  .bar {
+    height: 7px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    min-width: 80px;
+  }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 999px; }
+
+  label { display: block; font-weight: 600; font-size: 13px; margin: 12px 0 5px; color: #e2e8f0; }
+  input[type=range] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+  select, input[type=number], textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  textarea { min-height: 165px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+
+  .tw { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .sk-row { display: grid; grid-template-columns: 125px 1fr 86px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+  .phase { border-left: 3px solid var(--primary); padding: 2px 0 2px 12px; margin: 0 0 12px; }
+  ul.ck { list-style: none; padding: 0; margin: 0; }
+  ul.ck li { padding: 6px 0; border-bottom: 1px dashed rgba(148, 163, 184, 0.14); }
+  ul.ck li:last-child { border-bottom: none; }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--surface-3);
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.2s ease;
+    pointer-events: none;
+    z-index: 50;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 16px 0 32px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 24px;
+  }
+
+  /* ===== Auth (đăng nhập / đăng ký) ===== */
+  [hidden] { display: none !important; }
+  .auth-screen {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    background:
+      radial-gradient(900px 500px at 15% 10%, rgba(59, 130, 246, 0.18), transparent 60%),
+      radial-gradient(700px 400px at 90% 90%, rgba(56, 189, 248, 0.12), transparent 60%),
+      var(--bg);
+  }
+  .auth-hero {
+    padding: 56px 56px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    border-right: 1px solid var(--border);
+  }
+  .auth-hero h1 { font-size: 38px; line-height: 1.15; letter-spacing: -0.03em; margin: 0; font-weight: 800; }
+  .auth-hero h1 span { color: var(--accent); }
+  .auth-hero p { margin: 0; max-width: 480px; font-size: 14.5px; }
+  .auth-feature { display: flex; gap: 12px; align-items: flex-start; max-width: 480px; }
+  .auth-feature .ico {
+    width: 34px; height: 34px; flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--primary-soft);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    color: #93c5fd;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px;
+  }
+  .auth-feature b { display: block; color: #fff; font-size: 14px; }
+  .auth-feature span { color: var(--muted); font-size: 13px; }
+  .auth-panel { display: flex; align-items: center; justify-content: center; padding: 28px 20px; }
+  .auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .auth-mobile-brand { display: none; margin-bottom: 18px; }
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 22px;
+  }
+  .auth-tabs button { border: none; background: transparent; padding: 9px 0; border-radius: 9px; color: var(--muted); }
+  .auth-tabs button:hover { background: transparent; color: #fff; }
+  .auth-tabs button.active { background: var(--primary); color: #fff; }
+  .auth-card h2 { margin-bottom: 4px; }
+  .auth-input {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font: inherit;
+  }
+  .auth-input:focus { outline: 2px solid rgba(59, 130, 246, 0.35); border-color: var(--primary); }
+  .pw-wrap { position: relative; }
+  .pw-wrap .auth-input { padding-right: 70px; }
+  .pw-toggle {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    padding: 4px 9px; font-size: 12px; border-radius: 8px;
+    background: transparent; border-color: transparent; color: var(--muted);
+  }
+  .pw-toggle:hover { color: #fff; background: var(--surface-3); border-color: transparent; }
+  .auth-submit { width: 100%; padding: 11px; margin-top: 18px; font-size: 14px; }
+  .auth-submit:disabled { opacity: 0.65; cursor: wait; }
+  .auth-switch { text-align: center; margin-top: 16px; }
+  .auth-switch a { cursor: pointer; font-weight: 600; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  #auth-err .error-box, #auth-err .note { margin: 14px 0 0; }
+  @media (max-width: 900px) {
+    .auth-screen { grid-template-columns: 1fr; }
+    .auth-hero { display: none; }
+    .auth-mobile-brand { display: flex; }
+  }
+
+  .user-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 4px 12px 4px 4px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  }
+  .user-chip .avatar {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 12px; color: #fff;
+  }
+  #user-name { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>
+</head>
+<body>
+<!-- ================= MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ ================= -->
+<div class="auth-screen" id="hc-auth" hidden>
+  <section class="auth-hero">
+    <div class="brand"><span>hustly compass</span><span class="brand-sub">AI &amp; Readiness</span></div>
+    <h1>Chọn đúng cuộc thi.<br><span>Chuẩn bị đúng cách.</span></h1>
+    <p class="muted">Đăng nhập để xem gợi ý cuộc thi được cá nhân hóa, đánh giá mức sẵn sàng và nhận lộ trình chuẩn bị theo từng tiêu chí chấm điểm.</p>
+    <div class="auth-feature"><div class="ico">1</div><div><b>AI Matches minh bạch</b><span>Điểm phù hợp có công thức và breakdown rõ ràng.</span></div></div>
+    <div class="auth-feature"><div class="ico">2</div><div><b>Action Plan theo rubric</b><span>Biết thiếu kỹ năng nào và luyện bài tập nào.</span></div></div>
+    <div class="auth-feature"><div class="ico">3</div><div><b>Hồ sơ riêng của bạn</b><span>Hồ sơ năng lực và checklist được lưu theo tài khoản.</span></div></div>
+  </section>
+
+  <section class="auth-panel">
+    <div class="auth-card">
+      <div class="brand auth-mobile-brand"><span>hustly compass</span><span class="brand-sub">AI &amp; Readiness</span></div>
+      <div class="auth-tabs">
+        <button type="button" id="tab-login" onclick="setAuthMode('login')">Đăng nhập</button>
+        <button type="button" id="tab-register" onclick="setAuthMode('register')">Đăng ký</button>
+      </div>
+      <h2 id="auth-title"></h2>
+      <p class="muted" id="auth-sub" style="margin:0 0 4px"></p>
+
+      <form id="auth-form" onsubmit="submitAuth(event)" novalidate>
+        <div id="f-name-wrap">
+          <label for="a_name">Họ và tên</label>
+          <input class="auth-input" id="a_name" type="text" autocomplete="name" maxlength="50" placeholder="Nguyễn Văn A">
+        </div>
+        <div>
+          <label for="a_email">Email</label>
+          <input class="auth-input" id="a_email" type="email" autocomplete="email" maxlength="120" placeholder="ban@example.com">
+        </div>
+        <div>
+          <label for="a_pw">Mật khẩu</label>
+          <div class="pw-wrap">
+            <input class="auth-input" id="a_pw" type="password" autocomplete="current-password" maxlength="128" placeholder="Tối thiểu 6 ký tự">
+            <button type="button" class="pw-toggle" id="pw-toggle" onclick="togglePw()">Hiện</button>
+          </div>
+        </div>
+        <div id="f-pw2-wrap">
+          <label for="a_pw2">Nhập lại mật khẩu</label>
+          <input class="auth-input" id="a_pw2" type="password" autocomplete="new-password" maxlength="128" placeholder="Nhập lại mật khẩu">
+        </div>
+        <div id="auth-err"></div>
+        <button type="submit" class="primary auth-submit" id="auth-btn"></button>
+      </form>
+      <div class="auth-switch muted" id="auth-switch"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= GIAO DIỆN CHÍNH (chỉ hiện sau khi đăng nhập) ================= -->
+<div id="app-shell" hidden>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-wrap">
+      <div class="brand">
+        <span>hustly compass</span>
+        <span class="brand-sub">AI &amp; Readiness</span>
+      </div>
+      <nav class="nav-tabs" id="tabs"></nav>
+    </div>
+    <div class="row">
+      <div class="status-pill" id="be-status">
+        <span class="dot" id="be-dot"></span>
+        <span id="be-text">Đang kết nối backend...</span>
+      </div>
+      <button class="primary" onclick="switchTab('extract')">+ Trích xuất thể lệ</button>
+      <div class="user-chip" title="Tài khoản đang đăng nhập"><span class="avatar" id="user-avatar">?</span><span id="user-name"></span></div>
+      <button type="button" onclick="logout()">Đăng xuất</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="search-row">
+    <input class="search-input" id="global-search" type="text" placeholder="Tìm kiếm cuộc thi theo tên, tổ chức, lĩnh vực hoặc kỹ năng..." oninput="state.searchQuery=this.value;if(state.tab==='intel')renderView()">
+    <button class="primary" onclick="if(state.tab!=='intel')switchTab('intel');else renderView()">Search</button>
+  </div>
+
+  <div class="layout-3col">
+    <!-- Left Sidebar: Filters & Quick Persona -->
+    <aside>
+      <div class="panel">
+        <div class="row between" style="margin-bottom:10px">
+          <span class="panel-title" style="margin:0">Filters</span>
+          <button type="button" style="padding:3px 9px;font-size:11.5px" onclick="resetFilters()">Clear all</button>
+        </div>
+        <div class="muted" style="margin-bottom:6px;font-weight:600">CATEGORIES</div>
+        <div id="sidebar-categories"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Persona nhanh</div>
+        <div class="row">
+          <button type="button" class="pill" style="padding:5px 10px;font-size:12px" onclick="loadPreset('Beginner')">Beginner</button>
+          <button type="button" class="pill" style="padding:5px 10px;font-size:12px" onclick="loadPreset('Growth')">Growth</button>
+          <button type="button" class="pill" style="padding:5px 10px;font-size:12px" onclick="loadPreset('Challenger')">Challenger</button>
+        </div>
+        <p class="muted" style="margin:10px 0 0">Chuyển nhanh hồ sơ mẫu để kiểm thử gợi ý &amp; độ phù hợp.</p>
+      </div>
+    </aside>
+
+    <!-- Center Main View -->
+    <main id="view">
+      <div class="card">Đang tải dữ liệu từ backend...</div>
+    </main>
+
+    <!-- Right Sidebar: Trending Now & Upcoming Deadlines -->
+    <aside id="right-sidebar"></aside>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap" style="padding-top:0;padding-bottom:0" id="foot"></div>
+</footer>
+
+</div><!-- /app-shell -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = window.location.protocol === "file:" ? "http://127.0.0.1:8000" : "";
+const TOKEN_KEY = "hustly_compass_token";
+const $ = id => document.getElementById(id);
+function getToken() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (_) { return ""; } }
+function setToken(t) { try { localStorage.setItem(TOKEN_KEY, t); } catch (_) {} }
+function clearToken() { try { localStorage.removeItem(TOKEN_KEY); } catch (_) {} }
+let SKILLS = ["Python","Data Analysis","Market Research","Finance","Strategy","Presentation","UI/UX","Marketing"];
+let FIELDS = ["AI & Tech","Business Case","Startup","Marketing","Data","Design"];
+let LEVELS = ["Chưa biết","Cơ bản","Khá","Thành thạo"];
+const GOAL_LABELS = { start: "Bắt đầu", grow: "Phát triển", challenge: "Thử thách" };
+const EXP_LABELS = ["", "Cơ bản", "Trung bình", "Cao"];
+
+const TABS = [
+  ["intel", "Competitions"],
+  ["match", "AI Matches"],
+  ["plan", "Action Plan"],
+  ["extract", "Rule Extractor"],
+  ["profile", "My Profile"]
+];
+
+const SAMPLE_RULE = `Business Case Challenge 2027
+Đối tượng: sinh viên đại học toàn quốc
+Mỗi đội gồm 3–4 thành viên
+Hạn đăng ký: 25/01/2027
+Giải Nhất: 10 triệu đồng
+Tiêu chí chấm điểm:
+- Phân tích vấn đề: 25%
+- Nghiên cứu thị trường: 20%
+- Khuyến nghị chiến lược: 25%
+- Tính khả thi tài chính: 15%
+- Thuyết trình: 15%`;
+
+let state = {
+  tab: "intel",
+  profile: null,
+  competitions: [],
+  filterField: "",
+  searchQuery: "",
+  cmpA: 1,
+  cmpB: 3,
+  selectedPlanId: null,
+  extractText: SAMPLE_RULE,
+  extractResult: null,
+  user: null,
+  events: {}
+};
+
+function esc(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function nd() {
+  return '<span class="badge warn">Not disclosed</span>';
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+async function api(path, opts = {}) {
+  const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
+  const token = getToken();
+  if (token) headers["Authorization"] = "Bearer " + token;
+
+  let res;
+  try {
+    res = await fetch(API + path, { ...opts, headers });
+  } catch (_) {
+    throw new Error("Không kết nối được tới server. Hãy kiểm tra backend đang chạy.");
+  }
+
+  if (!res.ok) {
+    let detail = `HTTP ${res.status}`;
+    try {
+      const data = await res.json();
+      detail = typeof data.detail === "string" ? data.detail : (data.detail ? JSON.stringify(data.detail) : JSON.stringify(data));
+    } catch (_) {}
+    const isLoginCall = path.startsWith("/api/auth/login") || path.startsWith("/api/auth/register");
+    if (res.status === 401 && !isLoginCall) handleSessionExpired();
+    throw new Error(detail);
+  }
+  return res.json();
+}
+
+async function trackEvent(name) {
+  try {
+    const res = await api(`/api/events/${encodeURIComponent(name)}`, { method: "POST" });
+    state.events = res.events || {};
+    renderFooter();
+  } catch (_) {}
+}
+
+async function refreshInfo() {
+  try {
+    const info = await api("/api/info");
+    if (Array.isArray(info.skills) && info.skills.length) SKILLS = info.skills;
+    if (Array.isArray(info.fields) && info.fields.length) FIELDS = info.fields;
+    if (Array.isArray(info.skill_levels) && info.skill_levels.length) LEVELS = info.skill_levels;
+    state.events = info.events || {};
+    document.getElementById("be-dot").classList.remove("err");
+    document.getElementById("be-text").textContent = "Backend Connected";
+    renderFooter();
+  } catch (err) {
+    document.getElementById("be-dot").classList.add("err");
+    document.getElementById("be-text").textContent = "Backend Offline";
+    throw err;
+  }
+}
+
+function renderFooter() {
+  const evText = Object.entries(state.events).map(([k, v]) => `${esc(k)}=${esc(v)}`).join(", ") || "none";
+  document.getElementById("foot").innerHTML =
+    `Hustly Compass UI • Dữ liệu cuộc thi và teammate là giả lập (synthetic) phục vụ kiểm chứng AI workflow. Sự kiện: ${evText}. ` +
+    `• <a href="${API}/docs" target="_blank">Swagger API Docs</a>`;
+}
+
+function renderNav() {
+  document.getElementById("tabs").innerHTML = TABS.map(([id, label]) =>
+    `<button class="nav-btn ${id === state.tab ? "active" : ""}" onclick="switchTab('${id}')">${esc(label)}</button>`
+  ).join("");
+}
+
+function renderSidebarCategories() {
+  const counts = {};
+  for (const c of state.competitions) {
+    counts[c.f] = (counts[c.f] || 0) + 1;
+  }
+  const allItem = `
+    <div class="filter-item ${!state.filterField ? "active" : ""}" onclick="selectField('')">
+      <span>All Categories</span>
+      <span class="count-pill">${state.competitions.length}</span>
+    </div>`;
+  const fieldItems = FIELDS.map(f => `
+    <div class="filter-item ${state.filterField === f ? "active" : ""}" onclick="selectField('${esc(f)}')">
+      <span>${esc(f)}</span>
+      <span class="count-pill">${counts[f] || 0}</span>
+    </div>`).join("");
+  document.getElementById("sidebar-categories").innerHTML = allItem + fieldItems;
+}
+
+function renderRightSidebar() {
+  const sortedByDeadline = [...state.competitions]
+    .filter(c => c.days_left >= 0)
+    .sort((a, b) => a.days_left - b.days_left)
+    .slice(0, 4);
+
+  const trending = [...state.competitions].slice(0, 4);
+
+  document.getElementById("right-sidebar").innerHTML = `
+    <div class="panel">
+      <div class="panel-title">Trending Now</div>
+      ${trending.map(c => {
+        const reg = c.stats_summary?.registered;
+        return `
+          <div class="side-item" style="cursor:pointer" onclick="openPlan(${c.id})">
+            <div class="row" style="gap:9px;flex-wrap:nowrap">
+              <div class="side-avatar">${esc(c.n.slice(0, 2).toUpperCase())}</div>
+              <div>
+                <div style="font-weight:600;color:#fff">${esc(c.n)}</div>
+                <div class="muted">${reg != null ? reg + " regs" : "Not disclosed"} • ${esc(c.f)}</div>
+              </div>
+            </div>
+          </div>`;
+      }).join("")}
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Upcoming Deadlines</div>
+      ${sortedByDeadline.length ? sortedByDeadline.map(c => `
+        <div class="side-item" style="cursor:pointer" onclick="openPlan(${c.id})">
+          <div>
+            <div style="font-weight:600;color:#fff">${esc(c.n)}</div>
+            <div class="muted">Closes ${esc(c.d)}</div>
+          </div>
+          <span class="badge warn">${c.days_left}d left</span>
+        </div>
+      `).join("") : '<div class="muted">Không có cuộc thi sắp hết hạn.</div>'}
+    </div>
+  `;
+}
+
+async function selectField(f) {
+  state.filterField = f;
+  renderSidebarCategories();
+  if (state.tab !== "intel") {
+    await switchTab("intel");
+  } else {
+    await renderView();
+  }
+}
+
+async function resetFilters() {
+  state.filterField = "";
+  state.searchQuery = "";
+  const inp = document.getElementById("global-search");
+  if (inp) inp.value = "";
+  renderSidebarCategories();
+  await renderView();
+}
+
+async function switchTab(tab) {
+  state.tab = tab;
+  renderNav();
+  await renderView();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function renderView() {
+  const el = document.getElementById("view");
+  try {
+    if (!state.competitions.length) {
+      state.competitions = await api("/api/competitions");
+    }
+    renderSidebarCategories();
+    renderRightSidebar();
+
+    if (state.tab === "profile") {
+      state.profile = await api("/api/profile");
+      renderProfile(el);
+    } else if (state.tab === "intel") {
+      state.competitions = await api("/api/competitions");
+      const baseList = await api(state.filterField ? `/api/competitions?field=${encodeURIComponent(state.filterField)}` : "/api/competitions");
+      const q = (state.searchQuery || "").trim().toLowerCase();
+      const filtered = q
+        ? baseList.filter(c =>
+            c.n.toLowerCase().includes(q) ||
+            c.o.toLowerCase().includes(q) ||
+            c.f.toLowerCase().includes(q) ||
+            Object.keys(c.r || {}).some(k => k.toLowerCase().includes(q))
+          )
+        : baseList;
+      const ids = state.competitions.map(c => c.id);
+      if (!ids.includes(Number(state.cmpA))) state.cmpA = ids[0];
+      if (!ids.includes(Number(state.cmpB))) state.cmpB = ids[1] ?? ids[0];
+      const cmp = ids.length ? await api(`/api/competitions/compare?id_a=${state.cmpA}&id_b=${state.cmpB}`) : null;
+      renderIntel(el, filtered, cmp);
+    } else if (state.tab === "match") {
+      const data = await api("/api/matches");
+      renderMatch(el, data);
+    } else if (state.tab === "plan") {
+      state.competitions = await api("/api/competitions");
+      const active = state.competitions.filter(c => c.days_left >= 0);
+      const validIds = state.competitions.map(c => c.id);
+      let id = Number(state.selectedPlanId);
+      if (!id || !validIds.includes(id)) {
+        id = active.length ? active[0].id : validIds[0];
+      }
+      state.selectedPlanId = id;
+      const plan = id ? await api(`/api/plan/${id}`) : null;
+      renderPlan(el, active, plan);
+    } else if (state.tab === "extract") {
+      renderExtract(el);
+    }
+    renderSidebarCategories();
+    renderRightSidebar();
+    refreshInfo().catch(() => {});
+  } catch (err) {
+    el.innerHTML = `
+      <div class="error-box">
+        <b>Không tải được dữ liệu từ backend:</b> ${esc(err.message)}<br>
+        Hãy chạy <code>python studentobject-v2.py</code> và mở đúng địa chỉ server.
+      </div>
+      <button class="primary" onclick="renderView()">Thử lại</button>
+    `;
+  }
+}
+
+function statRows(st) {
+  if (!st || !st.has_data) return `<p class="muted">${nd()} Chưa có dữ liệu mùa trước.</p>`;
+  const adv = st.advancement_rate_pct == null ? nd() : `${st.advancement_rate_pct}% (${st.adv}/${st.valid})`;
+  const ratio = st.applicant_to_selected_ratio == null ? nd() : `${st.applicant_to_selected_ratio.toFixed(1)} : 1`;
+  const trend = st.trend_pct == null ? nd() : `${st.trend_pct > 0 ? "+" : ""}${st.trend_pct}% vs ${st.compared_to_season}`;
+  return `<table>
+    <tr><th>Quy mô (${st.season})</th><td>${st.registered ?? nd()}</td></tr>
+    <tr><th>Tỷ lệ tiến vòng</th><td>${adv}</td></tr>
+    <tr><th>Hồ sơ / suất chọn</th><td>${ratio}</td></tr>
+    <tr><th>Xu hướng</th><td>${trend}</td></tr>
+  </table>`;
+}
+
+function renderIntel(el, list, cmp) {
+  const opts = v => state.competitions.map(c =>
+    `<option value="${c.id}" ${Number(c.id) === Number(v) ? "selected" : ""}>${esc(c.n)}</option>`
+  ).join("");
+  const cmpHtml = cmp ? `
+    <div class="card">
+      <h3>So sánh hai cuộc thi</h3>
+      <div class="grid-2" style="margin-bottom:10px">
+        <select onchange="state.cmpA=Number(this.value);renderView()">${opts(state.cmpA)}</select>
+        <select onchange="state.cmpB=Number(this.value);renderView()">${opts(state.cmpB)}</select>
+      </div>
+      <div class="tw">
+        <table>
+          <tr><th>Tiêu chí</th><th>${esc(cmp.a.n)}</th><th>${esc(cmp.b.n)}</th></tr>
+          <tr><th>Lĩnh vực</th><td>${esc(cmp.a.f)}</td><td>${esc(cmp.b.f)}</td></tr>
+          <tr><th>Quy mô đăng ký</th><td>${cmp.a.stats_summary?.registered ?? nd()}</td><td>${cmp.b.stats_summary?.registered ?? nd()}</td></tr>
+          <tr><th>Tỷ lệ tiến vòng</th><td>${cmp.a.stats_summary?.advancement_rate_pct != null ? cmp.a.stats_summary.advancement_rate_pct + "%" : nd()}</td><td>${cmp.b.stats_summary?.advancement_rate_pct != null ? cmp.b.stats_summary.advancement_rate_pct + "%" : nd()}</td></tr>
+          <tr><th>Yêu cầu kinh nghiệm</th><td>${EXP_LABELS[cmp.a.lv] || cmp.a.lv}</td><td>${EXP_LABELS[cmp.b.lv] || cmp.b.lv}</td></tr>
+          <tr><th>Quy mô đội</th><td>${cmp.a.t[0]}–${cmp.a.t[1]}</td><td>${cmp.b.t[0]}–${cmp.b.t[1]}</td></tr>
+          <tr><th>Hạn đăng ký</th><td>${esc(cmp.a.d)}</td><td>${esc(cmp.b.d)}</td></tr>
+        </table>
+      </div>
+    </div>` : "";
+
+  el.innerHTML = `
+    <div class="row between" style="margin-bottom:8px">
+      <div>
+        <h2>Competitions Intelligence</h2>
+        <div class="muted">Showing ${list.length} of ${state.competitions.length} competitions</div>
+      </div>
+      <button class="primary" onclick="switchTab('match')">Xem AI Matches</button>
+    </div>
+    <div class="note">Tỷ lệ tiến vòng ≠ xác suất thắng cá nhân. Dữ liệu chưa công bố hiển thị <b>Not disclosed</b>, không tự suy đoán.</div>
+    ${list.map(c => {
+      const isOpen = c.days_left >= 0;
+      return `
+        <div class="comp-card">
+          <div class="row" style="align-items:flex-start;gap:14px">
+            <div class="comp-thumb">${esc(c.n.slice(0, 2).toUpperCase())}</div>
+            <div class="comp-body">
+              <div class="row between" style="margin-bottom:4px">
+                <h3 class="comp-title">${esc(c.n)}</h3>
+                <span class="badge ${isOpen ? "ok" : "danger"}">${isOpen ? "Open" : "Closed"}</span>
+              </div>
+              <div class="muted" style="margin-bottom:8px">${esc(c.o)} • Nguồn: ${esc(c.src)}</div>
+              <div class="row" style="margin-bottom:10px">
+                <span class="badge ${isOpen ? "ok" : "danger"}">${isOpen ? "Còn " + c.days_left + " ngày" : "Đã hết hạn"}</span>
+                <span class="badge blue">${esc(c.f)}</span>
+                <span class="badge cyan">Team ${c.t[0]}–${c.t[1]}</span>
+                <span class="badge">${EXP_LABELS[c.lv] || "Lv " + c.lv}</span>
+                <span class="badge">~${c.hr}h</span>
+              </div>
+              ${statRows(c.stats_summary)}
+              <div class="row between" style="margin-top:12px">
+                <span class="muted">Rubric: ${Object.entries(c.r).map(([k, w]) => `${esc(k)} ${w}%`).join(" • ")}</span>
+                <button class="primary" onclick="openPlan(${c.id})">Lập kế hoạch</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }).join("") || '<div class="card muted">Không tìm thấy cuộc thi khớp bộ lọc.</div>'}
+    ${cmpHtml}
+  `;
+}
+
+function renderMatch(el, data) {
+  const titles = {
+    Starter: "Starter – Phù hợp để bắt đầu",
+    "Best-fit": "Best-fit – Cân bằng nhất hiện tại",
+    Stretch: "Stretch – Thử thách nâng cấp"
+  };
+  const order = Object.keys(data.portfolio || {});
+  const card = r => {
+    const iPct = Math.round(r.interest * 100);
+    const sPct = Math.round(r.skill * 100);
+    const rdPct = Math.round(r.ready * 100);
+    return `
+      <div class="card">
+        <div class="row between" style="margin-bottom:6px">
+          <h3 style="margin:0">${esc(r.competition.n)}</h3>
+          <span class="badge blue">${r.overall_pct}% match</span>
+        </div>
+        <div class="row" style="margin-bottom:10px">
+          <span class="badge cyan">${esc(r.category)}</span>
+          ${r.selectivity ? `<span class="badge warn">${esc(r.selectivity)}</span>` : `<span class="muted">Selectivity:</span> ${nd()}`}
+        </div>
+        <table>
+          <tr><th style="width:120px">Interest (25%)</th><td><div class="bar"><i style="width:${iPct}%"></i></div></td><td style="width:48px">${iPct}%</td></tr>
+          <tr><th>Skill (40%)</th><td><div class="bar"><i style="width:${sPct}%"></i></div></td><td>${sPct}%</td></tr>
+          <tr><th>Readiness (35%)</th><td><div class="bar"><i style="width:${rdPct}%"></i></div></td><td>${rdPct}%</td></tr>
+        </table>
+        <ul class="muted" style="padding-left:18px;margin:10px 0 12px">${r.why.map(w => `<li>${esc(w)}</li>`).join("")}</ul>
+        <div class="muted" style="margin-bottom:10px">Công thức: <code>${esc(r.score_breakdown?.formula || "")}</code></div>
+        <button class="primary" onclick="openPlan(${r.competition.id})">Xem Action Plan</button>
+      </div>
+    `;
+  };
+
+  el.innerHTML = `
+    <h2>AI Recommendation Portfolio</h2>
+    <p class="muted" style="margin-top:0">Mục tiêu hiện tại ưu tiên nhóm <b>${esc(data.priority_group)}</b> sau khi lọc điều kiện tham gia.</p>
+    ${order.map(cat => `
+      <h3 style="margin-top:16px">${esc(titles[cat] || cat)}</h3>
+      <div class="grid-2">
+        ${(data.portfolio[cat] || []).map(card).join("") || '<div class="card muted">Chưa có cuộc thi phù hợp trong nhóm này.</div>'}
+      </div>
+    `).join("")}
+    <h3 style="margin-top:16px">Chưa đủ điều kiện (Ineligible)</h3>
+    ${(data.ineligible || []).length
+      ? data.ineligible.map(r => `
+          <div class="card">
+            <b>${esc(r.competition.n)}</b>
+            <ul class="muted" style="margin:6px 0 0;padding-left:18px">
+              ${r.eligibility.filter(x => !x.ok).map(x => `<li>${esc(x.text)}</li>`).join("")}
+            </ul>
+          </div>`).join("")
+      : '<div class="card muted">Tất cả cuộc thi đều đạt điều kiện cơ bản.</div>'}
+  `;
+}
+
+function renderPlan(el, activeComps, plan) {
+  if (!plan) {
+    el.innerHTML = `<h2>Action Plan</h2><div class="card muted">Chưa có cuộc thi nào để lập kế hoạch.</div>`;
+    return;
+  }
+  const ev = plan.evaluation;
+  const c = ev.competition;
+  const pctDone = plan.checklist.length ? Math.round((plan.checklist_done / plan.checklist.length) * 100) : 0;
+
+  el.innerHTML = `
+    <h2>Action Plan &amp; Rubric Readiness</h2>
+    <label for="plan_select">Chọn cuộc thi</label>
+    <select id="plan_select" style="max-width:460px;margin-bottom:14px" onchange="openPlan(Number(this.value))">
+      ${state.competitions.map(item =>
+        `<option value="${item.id}" ${item.id === c.id ? "selected" : ""}>${esc(item.n)} (${item.days_left < 0 ? "Đã hết hạn" : "còn " + item.days_left + " ngày"})</option>`
+      ).join("")}
+    </select>
+    ${!ev.pass ? `<div class="note">Chưa đủ điều kiện: ${ev.eligibility.filter(x => !x.ok).map(x => esc(x.text)).join("; ")}.</div>` : ""}
+    <div class="grid-2">
+      <div class="card">
+        <h3>Rubric-to-Readiness</h3>
+        <div class="tw">
+          <table>
+            <tr><th>Tiêu chí</th><th>Trọng số</th><th>Hiện tại</th><th>Mục tiêu</th><th>Trạng thái</th></tr>
+            ${ev.gaps.map(g => `
+              <tr>
+                <td>
+                  <div style="font-weight:600">${esc(g.skill)}</div>
+                  ${g.exercise ? `<div class="muted" style="font-size:11.5px">Bài tập: ${esc(g.exercise)}</div>` : ""}
+                </td>
+                <td>${g.weight}%</td>
+                <td>${esc(LEVELS[g.have] || g.have)}</td>
+                <td>${esc(LEVELS[g.need] || g.need)}</td>
+                <td>${g.gap ? `<span class="badge ${g.gap > 1 ? "danger" : "warn"}">Gap +${g.gap}</span>` : '<span class="badge ok">Đạt</span>'}</td>
+              </tr>
+            `).join("")}
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Lộ trình ${plan.total_days} ngày</h3>
+        ${plan.phases.map(p => `
+          <div class="phase">
+            <b>Ngày ${p.start_day}–${p.end_day}: ${esc(p.phase)}</b>
+            <div class="muted">${esc(p.description)}</div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Checklist (${plan.checklist_done}/${plan.checklist.length})</h3>
+      <div class="bar" style="margin-bottom:10px"><i style="width:${pctDone}%"></i></div>
+      <ul class="ck">
+        ${plan.checklist.map(item => `
+          <li>
+            <label style="display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:400;cursor:pointer">
+              <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleChecklist(${c.id}, ${item.index}, this.checked)">
+              <span>${esc(item.text)}</span>
+            </label>
+          </li>
+        `).join("")}
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Gợi ý Teammate bù Gap</h3>
+      <div class="row" style="margin-bottom:12px">
+        ${plan.teammate_suggestions.map(t =>
+          `<div class="badge blue" style="padding:6px 12px">${esc(t.name)} • bù gap: ${esc((t.covers_gaps || []).join(", ") || "bổ trợ chung")}</div>`
+        ).join("")}
+      </div>
+      <div class="row">
+        <button class="primary" onclick="trackEvent('open_teammate');window.open('https://www.hustlyspace.com/','_blank')">Mở Hustlyspace</button>
+        <button onclick="trackEvent('register_intent');showToast('Đã lưu ý định đăng ký')">Lưu ý định đăng ký</button>
+      </div>
+    </div>
+  `;
+}
+
+async function openPlan(id) {
+  state.selectedPlanId = id;
+  await switchTab("plan");
+}
+
+async function toggleChecklist(competition_id, item_index, done) {
+  try {
+    await api("/api/plan/checklist", {
+      method: "POST",
+      body: JSON.stringify({ competition_id, item_index, done })
+    });
+    await renderView();
+  } catch (err) {
+    showToast("Lỗi cập nhật checklist: " + err.message);
+  }
+}
+
+function renderExtract(el) {
+  const o = state.extractResult;
+  const infoRow = (label, field, fmt) => `
+    <tr>
+      <th style="width:150px">${label}</th>
+      <td>${field ? fmt(field) : nd()}</td>
+      <td class="muted" style="width:80px">${field ? "dòng " + field.src : ""}</td>
+    </tr>`;
+
+  el.innerHTML = `
+    <h2>Rule Extractor (Trích xuất thể lệ)</h2>
+    <p class="muted" style="margin-top:0">Dán thể lệ cuộc thi để trích xuất có bằng chứng (số dòng nguồn + cảnh báo thiếu/lệch trọng số).</p>
+    <div class="card">
+      <textarea id="ex_text" oninput="state.extractText=this.value">${esc(state.extractText)}</textarea>
+      <div class="grid-2" style="margin-top:12px">
+        <div>
+          <label for="ex_field" style="margin-top:0">Lĩnh vực</label>
+          <select id="ex_field">
+            ${FIELDS.map(f => `<option value="${esc(f)}" ${f === "Business Case" ? "selected" : ""}>${esc(f)}</option>`).join("")}
+          </select>
+        </div>
+        <div>
+          <label for="ex_level" style="margin-top:0">Độ khó</label>
+          <select id="ex_level">
+            <option value="1">1 – Cơ bản</option>
+            <option value="2" selected>2 – Trung bình</option>
+            <option value="3">3 – Cao</option>
+          </select>
+        </div>
+      </div>
+      <label for="ex_hrs">Giờ chuẩn bị ước tính</label>
+      <input id="ex_hrs" type="number" min="1" value="30" style="max-width:220px">
+      <div class="row" style="margin-top:14px">
+        <button class="primary" onclick="runExtract()">Trích xuất &amp; Kiểm chứng</button>
+        <button onclick="addExtracted()">Thêm vào danh sách cuộc thi</button>
+      </div>
+      <div id="ex_err"></div>
+    </div>
+    ${o ? `
+      <div class="card tw">
+        <h3>Kết quả trích xuất</h3>
+        ${(o.warnings && o.warnings.length) ? `<div class="note"><b>Cảnh báo kiểm chứng:</b><ul style="margin:4px 0 0;padding-left:18px">${o.warnings.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
+        <table>
+          ${infoRow("Tên cuộc thi", o.name, x => esc(x.value))}
+          ${infoRow("Hạn đăng ký", o.deadline, x => esc(x.value))}
+          ${infoRow("Quy mô đội", o.team, x => x.value.join("–") + " người")}
+          ${infoRow("Đối tượng", o.audience, x => esc(x.value.join("/")))}
+          ${infoRow("Giải thưởng", o.prize, x => esc(x.value))}
+        </table>
+        <h3 style="margin-top:14px">Rubric (${o.rubric.length} tiêu chí, tổng ${o.rubric_weight_sum}%)</h3>
+        <table>
+          <tr><th>Tiêu chí</th><th>Trọng số</th><th>Kỹ năng map</th><th>Nguồn</th></tr>
+          ${o.rubric.map(r => `
+            <tr>
+              <td>${esc(r.criterion)}</td>
+              <td>${r.weight}%</td>
+              <td>${r.mapped_skill ? `<span class="badge blue">${esc(r.mapped_skill)}</span>` : '<span class="badge warn">Chưa map kỹ năng</span>'}</td>
+              <td class="muted">dòng ${r.src}</td>
+            </tr>
+          `).join("")}
+        </table>
+      </div>
+    ` : ""}
+  `;
+}
+
+async function runExtract() {
+  state.extractText = document.getElementById("ex_text").value;
+  try {
+    state.extractResult = await api("/api/extract", {
+      method: "POST",
+      body: JSON.stringify({ text: state.extractText })
+    });
+    renderExtract(document.getElementById("view"));
+    showToast("Đã trích xuất thể lệ");
+  } catch (err) {
+    document.getElementById("ex_err").innerHTML = `<div class="error-box">${esc(err.message)}</div>`;
+  }
+}
+
+async function addExtracted() {
+  state.extractText = document.getElementById("ex_text").value;
+  const payload = {
+    text: state.extractText,
+    field: document.getElementById("ex_field").value,
+    level: Number(document.getElementById("ex_level").value),
+    estimated_hours: Number(document.getElementById("ex_hrs").value) || 30
+  };
+  try {
+    const res = await api("/api/extract/add", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+    state.extractResult = res.extracted;
+    state.selectedPlanId = res.competition.id;
+    showToast("Đã thêm cuộc thi mới vào danh sách");
+    await switchTab("plan");
+  } catch (err) {
+    document.getElementById("ex_err").innerHTML = `<div class="error-box"><b>Không thể thêm:</b> ${esc(err.message)}</div>`;
+  }
+}
+
+function renderProfile(el) {
+  const p = state.profile;
+  el.innerHTML = `
+    <h2>Hồ sơ năng lực (Profile)</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Bối cảnh</h3>
+        <label for="p_year">Đối tượng</label>
+        <select id="p_year">
+          ${[["HS","Học sinh"],["Uni","Sinh viên"],["Pro","Đã đi làm"]].map(([v,t]) =>
+            `<option value="${v}" ${p.year === v ? "selected" : ""}>${t}</option>`
+          ).join("")}
+        </select>
+
+        <label>Lĩnh vực quan tâm</label>
+        <div class="row" id="p_fields">
+          ${FIELDS.map(f => {
+            const on = (p.interests || []).includes(f);
+            return `<button type="button" class="pill ${on ? "active" : ""}" data-f="${esc(f)}" onclick="this.classList.toggle('active')">${esc(f)}</button>`;
+          }).join("")}
+        </div>
+
+        <label for="p_exp">Số cuộc thi đã tham gia: <b id="v_exp">${p.exp}</b></label>
+        <input id="p_exp" type="range" min="0" max="8" value="${p.exp}" oninput="document.getElementById('v_exp').textContent=this.value">
+
+        <label>Mục tiêu</label>
+        <div class="row" id="p_goal_group">
+          ${Object.entries(GOAL_LABELS).map(([val, label]) =>
+            `<button type="button" class="pill ${p.goal === val ? "active" : ""}" data-g="${val}" onclick="selectGoal('${val}')">${label}</button>`
+          ).join("")}
+        </div>
+        <input type="hidden" id="p_goal" value="${esc(p.goal)}">
+
+        <label for="p_hrs">Giờ chuẩn bị mỗi tuần: <b id="v_hrs">${p.hrs}</b>h</label>
+        <input id="p_hrs" type="range" min="1" max="30" value="${p.hrs}" oninput="document.getElementById('v_hrs').textContent=this.value">
+
+        <label for="p_team">Hình thức thi</label>
+        <select id="p_team">
+          <option value="team" ${p.team === "team" ? "selected" : ""}>Thi theo đội / tìm teammate</option>
+          <option value="solo" ${p.team === "solo" ? "selected" : ""}>Chỉ thi cá nhân</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <h3>Kỹ năng (self-reported)</h3>
+        ${SKILLS.map(k => {
+          const lv = (p.skills && p.skills[k]) || 0;
+          const sid = k.replace(/\W/g, "");
+          return `<div class="sk-row">
+            <span>${esc(k)}</span>
+            <input type="range" min="0" max="3" value="${lv}" data-skill="${esc(k)}" oninput="document.getElementById('sk_${sid}').textContent=LEVELS[this.value]">
+            <span class="muted" id="sk_${sid}">${esc(LEVELS[lv] || LEVELS[0])}</span>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>
+    <div class="row">
+      <button class="primary" onclick="saveProfile(true)">Lưu &amp; Xem AI Matches</button>
+      <button onclick="saveProfile(false)">Chỉ lưu hồ sơ</button>
+    </div>
+  `;
+}
+
+function selectGoal(goal) {
+  document.getElementById("p_goal").value = goal;
+  document.querySelectorAll("#p_goal_group button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.g === goal);
+  });
+}
+
+async function loadPreset(name) {
+  try {
+    state.profile = await api(`/api/profile/preset/${encodeURIComponent(name)}`, { method: "POST" });
+    if (state.tab === "profile") renderProfile(document.getElementById("view"));
+    else await renderView();
+    showToast(`Đã nạp persona ${name}`);
+  } catch (err) {
+    showToast("Lỗi: " + err.message);
+  }
+}
+
+async function saveProfile(goMatch) {
+  const interests = [...document.querySelectorAll("#p_fields button.active")].map(b => b.dataset.f);
+  const skills = {};
+  document.querySelectorAll("[data-skill]").forEach(inp => {
+    skills[inp.dataset.skill] = Number(inp.value);
+  });
+  const payload = {
+    year: document.getElementById("p_year").value,
+    interests,
+    skills,
+    exp: Number(document.getElementById("p_exp").value),
+    goal: document.getElementById("p_goal").value,
+    hrs: Number(document.getElementById("p_hrs").value),
+    team: document.getElementById("p_team").value
+  };
+  try {
+    state.profile = await api("/api/profile", { method: "PUT", body: JSON.stringify(payload) });
+    showToast("Đã lưu hồ sơ vào backend");
+    if (goMatch) await switchTab("match");
+  } catch (err) {
+    showToast("Lỗi lưu hồ sơ: " + err.message);
+  }
+}
+
+/* ======================= AUTH (đăng nhập / đăng ký) ======================= */
+let authMode = "login";
+let authBusy = false;
+
+function setAuthMode(mode, message) {
+  authMode = mode;
+  const reg = mode === "register";
+  $("tab-login").classList.toggle("active", !reg);
+  $("tab-register").classList.toggle("active", reg);
+  $("f-name-wrap").hidden = !reg;
+  $("f-pw2-wrap").hidden = !reg;
+  $("auth-title").textContent = reg ? "Tạo tài khoản mới" : "Chào mừng quay lại";
+  $("auth-sub").textContent = reg
+    ? "Đăng ký miễn phí để nhận gợi ý cuộc thi phù hợp với bạn."
+    : "Đăng nhập để vào Hustly Compass.";
+  $("a_pw").autocomplete = reg ? "new-password" : "current-password";
+  $("auth-switch").innerHTML = reg
+    ? 'Đã có tài khoản? <a onclick="setAuthMode(\'login\')">Đăng nhập</a>'
+    : 'Chưa có tài khoản? <a onclick="setAuthMode(\'register\')">Đăng ký ngay</a>';
+  refreshAuthButton();
+  $("auth-err").innerHTML = message ? `<div class="note">${esc(message)}</div>` : "";
+}
+
+function refreshAuthButton() {
+  const btn = $("auth-btn");
+  btn.disabled = authBusy;
+  btn.textContent = authBusy ? "Đang xử lý..." : (authMode === "register" ? "Tạo tài khoản" : "Đăng nhập");
+}
+
+function showAuthError(msg) {
+  $("auth-err").innerHTML = `<div class="error-box">${esc(msg)}</div>`;
+}
+
+function togglePw() {
+  const input = $("a_pw");
+  const show = input.type === "password";
+  input.type = show ? "text" : "password";
+  $("a_pw2").type = show ? "text" : "password";
+  $("pw-toggle").textContent = show ? "Ẩn" : "Hiện";
+}
+
+function showAuth(mode, message) {
+  $("app-shell").hidden = true;
+  $("hc-auth").hidden = false;
+  setAuthMode(mode || "login", message);
+  setTimeout(() => { const el = $("a_email"); if (el) el.focus(); }, 50);
+}
+
+function resetClientState() {
+  state.tab = "intel";
+  state.profile = null;
+  state.competitions = [];
+  state.filterField = "";
+  state.searchQuery = "";
+  state.cmpA = 1;
+  state.cmpB = 3;
+  state.selectedPlanId = null;
+  state.extractText = SAMPLE_RULE;
+  state.extractResult = null;
+  state.user = null;
+  const s = $("global-search");
+  if (s) s.value = "";
+}
+
+function handleSessionExpired() {
+  clearToken();
+  if ($("app-shell").hidden) return;
+  resetClientState();
+  showAuth("login", "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.");
+}
+
+async function submitAuth(ev) {
+  ev.preventDefault();
+  if (authBusy) return;
+  const reg = authMode === "register";
+  const name = $("a_name").value.trim();
+  const email = $("a_email").value.trim();
+  const pw = $("a_pw").value;
+  const pw2 = $("a_pw2").value;
+
+  let err = "";
+  if (reg && name.length < 2) err = "Vui lòng nhập họ tên (tối thiểu 2 ký tự).";
+  else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) err = "Email không hợp lệ.";
+  else if (!pw) err = "Vui lòng nhập mật khẩu.";
+  else if (reg && pw.length < 6) err = "Mật khẩu cần tối thiểu 6 ký tự.";
+  else if (reg && pw !== pw2) err = "Mật khẩu nhập lại không khớp.";
+  if (err) { showAuthError(err); return; }
+
+  authBusy = true;
+  refreshAuthButton();
+  $("auth-err").innerHTML = "";
+  try {
+    const res = await api(reg ? "/api/auth/register" : "/api/auth/login", {
+      method: "POST",
+      body: JSON.stringify(reg ? { name, email, password: pw } : { email, password: pw })
+    });
+    setToken(res.token);
+    $("a_pw").value = "";
+    $("a_pw2").value = "";
+    await enterApp(res.user, reg);
+  } catch (e) {
+    showAuthError(e.message);
+  } finally {
+    authBusy = false;
+    refreshAuthButton();
+  }
+}
+
+async function enterApp(user, isNew) {
+  state.user = user;
+  $("user-name").textContent = user.name;
+  $("user-avatar").textContent = (user.name.trim().charAt(0) || "?").toUpperCase();
+  $("hc-auth").hidden = true;
+  $("app-shell").hidden = false;
+  state.tab = isNew ? "profile" : "intel";
+  renderNav();
+  window.scrollTo(0, 0);
+  showToast(isNew
+    ? `Chào mừng ${user.name}! Hãy hoàn thiện hồ sơ để nhận gợi ý chính xác.`
+    : `Xin chào, ${user.name}!`);
+  refreshInfo().catch(() => {});
+  await renderView();
+}
+
+async function logout() {
+  try { await api("/api/auth/logout", { method: "POST" }); } catch (_) {}
+  clearToken();
+  resetClientState();
+  showAuth("login");
+  $("a_pw").value = "";
+}
+
+(async function init() {
+  renderNav();
+  setAuthMode("login");
+  if (getToken()) {
+    try {
+      const me = await api("/api/auth/me");
+      await enterApp(me.user, false);
+      return;
+    } catch (_) { /* token hỏng/hết hạn sẽ được api() tự xóa */ }
+  }
+  showAuth("login");
+})();
+</script>
+</body>
+</html>
